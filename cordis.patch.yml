@@ -1,0 +1,10 @@
+# dsh-file-manager-plus bundle patch
+#
+# Installing this package as a bundle appends one row: the Host half, which
+# publishes `POST /api/file-manager-plus/<method>` through `connection.fetch`
+# (so every call passes the connection layer's browser-trust admission) and
+# answers the browser half's file operations. The browser half is declared
+# through `dsh.client` in package.json and needs no row of its own.
+- insert:
+    - id: file-manager-plus
+      name: 'dsh-file-manager-plus'

@@ -1,0 +1,51 @@
+{
+  "name": "dsh-file-manager-plus",
+  "version": "0.1.0",
+  "private": false,
+  "description": "File Manager Plus for DSH: a right-Sidebar file tree with move, cut, copy, paste, left-drag box selection, in-place compress and extract (zip, 7z, rar, tar, tar.gz, gz), plus an embedded SQLite browser and SQL editor.",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "dependencies": {
+    "7z-wasm": "^1.2.0",
+    "fflate": "^0.8.2",
+    "tar-stream": "^3.1.7"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "core/",
+    "locale/",
+    "docs/",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
